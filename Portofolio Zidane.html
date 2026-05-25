@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdau Zidane Al-bantani | Portfolio Supervisor & Konsultan Konstruksi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a', /* Slate 900 */
+                            darker: '#020617', /* Slate 950 */
+                            accent: '#f59e0b', /* Amber 500 */
+                            accentHover: '#d97706', /* Amber 600 */
+                            grayLight: '#f8fafc', /* Slate 50 */
+                            cardDark: '#1e293b' /* Slate 800 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 0.8s step-end infinite;
+        }
+        
+        /* Smooth Entrance Animations on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Background Grid Pattern */
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(245, 158, 11, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(245, 158, 11, 0.05) 1px, transparent 1px);
+        }
+
+        /* Hover Glow Effect */
+        .glow-hover:hover {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-brand-darker text-slate-100 font-sans antialiased overflow-x-hidden grid-bg">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-brand-darker/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo / Name Initials -->
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-brand-accent to-amber-300 flex items-center justify-center text-brand-darker font-outfit font-bold text-xl shadow-lg">
+                        AZ
+                    </div>
+                    <span class="font-outfit font-bold text-base sm:text-lg tracking-wider bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent hidden sm:inline-block">
+                        ABDAU ZIDANE
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-6 lg:gap-8">
+                    <a href="#tentang" class="text-slate-300 hover:text-brand-accent transition-colors duration-300 font-medium text-sm">Tentang</a>
+                    <a href="#pendidikan" class="text-slate-300 hover:text-brand-accent transition-colors duration-300 font-medium text-sm">Pendidikan</a>
+                    <a href="#pengalaman" class="text-slate-300 hover:text-brand-accent transition-colors duration-300 font-medium text-sm">Pengalaman</a>
+                    <a href="#keahlian" class="text-slate-300 hover:text-brand-accent transition-colors duration-300 font-medium text-sm">Keahlian</a>
+                    <a href="#proyek" class="text-slate-300 hover:text-brand-accent transition-colors duration-300 font-medium text-sm">Proyek</a>
+                    <a href="#estimator" class="text-slate-300 hover:text-brand-accent transition-colors duration-300 font-medium text-sm flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-brand-accent animate-ping"></span> DPIB Estimator
+                    </a>
+                    <a href="#kontak" class="bg-brand-accent hover:bg-brand-accentHover text-brand-darker font-bold px-5 py-2 rounded-lg transition-all duration-300 text-sm shadow-md glow-hover">
+                        Hubungi Saya
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none p-2 rounded-md hover:bg-slate-800 transition-colors">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 border-b border-slate-850 px-4 pt-2 pb-6 space-y-3 transition-all duration-300">
+            <a href="#tentang" class="block text-slate-300 hover:text-brand-accent px-3 py-2 rounded-md text-base font-medium">Tentang</a>
+            <a href="#pendidikan" class="block text-slate-300 hover:text-brand-accent px-3 py-2 rounded-md text-base font-medium">Pendidikan</a>
+            <a href="#pengalaman" class="block text-slate-300 hover:text-brand-accent px-3 py-2 rounded-md text-base font-medium">Pengalaman</a>
+            <a href="#keahlian" class="block text-slate-300 hover:text-brand-accent px-3 py-2 rounded-md text-base font-medium">Keahlian</a>
+            <a href="#proyek" class="block text-slate-300 hover:text-brand-accent px-3 py-2 rounded-md text-base font-medium">Proyek</a>
+            <a href="#estimator" class="block text-slate-300 hover:text-brand-accent px-3 py-2 rounded-md text-base font-medium">DPIB Estimator</a>
+            <a href="#kontak" class="block bg-brand-accent text-brand-darker font-bold px-4 py-2.5 rounded-lg text-center font-medium shadow-md">Hubungi Saya</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden flex items-center">
+        <!-- Background Ambient Glows -->
+        <div class="absolute top-1/4 left-1/10 w-72 h-72 sm:w-96 sm:h-96 bg-brand-accent/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/10 w-72 h-72 sm:w-96 sm:h-96 bg-amber-500/10 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Content: Text Block & Animations -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 mb-6">
+                        <i class="fa-solid fa-helmet-safety text-brand-accent text-sm animate-bounce"></i>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-300 tracking-wide uppercase">Supervisor & Konsultan Konstruksi</span>
+                    </div>
+
+                    <h1 class="font-outfit font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-4">
+                        <span class="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">Halo, Saya</span><br>
+                        <span class="text-brand-accent bg-gradient-to-r from-brand-accent to-amber-400 bg-clip-text text-transparent">
+                            Abdau Zidane Al-bantani
+                        </span>
+                    </h1>
+
+                    <!-- Dynamic Typing Subtitle Area -->
+                    <div class="h-10 sm:h-12 mb-6 flex justify-center lg:justify-start items-center">
+                        <p class="font-outfit text-xl sm:text-2xl font-medium text-slate-300">
+                            Spesialisasi <span id="typing-text" class="text-brand-accent font-bold typewriter-cursor border-r-2 border-brand-accent pr-1"></span>
+                        </p>
+                    </div>
+
+                    <p class="text-slate-400 text-sm sm:text-base md:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        Berdedikasi tinggi dalam memastikan setiap tahapan proyek berjalan sesuai spesifikasi teknis, standar mutu, K3 yang ketat, serta garis waktu yang presisi.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 items-center">
+                        <a href="#proyek" class="w-full sm:w-auto px-8 py-3.5 bg-brand-accent hover:bg-brand-accentHover text-brand-darker font-bold rounded-xl transition-all duration-300 shadow-lg shadow-brand-accent/20 flex items-center justify-center gap-2 group transform hover:-translate-y-1">
+                            Lihat Proyek Saya 
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#pengalaman" class="w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold rounded-xl transition-all duration-300 border border-slate-700 flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                            <i class="fa-solid fa-briefcase text-slate-400"></i>
+                            Riwayat Kerja
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content: Profile Picture Widget -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 group">
+                        
+                        <!-- Glowing Backdrops -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent to-amber-500 rounded-3xl rotate-6 opacity-30 blur-lg group-hover:rotate-3 transition-transform duration-500"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent to-amber-300 rounded-3xl -rotate-3 opacity-20 blur-md group-hover:-rotate-6 transition-transform duration-500"></div>
+
+                        <!-- Outer Border Frame -->
+                        <div class="absolute inset-0 border-2 border-dashed border-brand-accent/40 rounded-3xl scale-105 group-hover:scale-110 transition-transform duration-500 pointer-events-none"></div>
+
+                        <!-- Main Portrait Frame -->
+                        <div class="relative w-full h-full bg-brand-cardDark rounded-3xl overflow-hidden border border-slate-700 shadow-2xl flex flex-col items-center justify-center p-6 text-center transform group-hover:scale-[1.02] transition-transform duration-500">
+                            
+                            <!-- Placeholder Profile Picture (Unsplash Construction Architect Concept) -->
+                            <img src="zidane.png" 
+                                 onerror="this.src='https://placehold.co/500x500/1e293b/f59e0b?text=AZ'"
+                                 alt="Abdau Zidane Al-bantani Portrait" 
+                                 class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-cover border-4 border-slate-800 shadow-xl mb-4 group-hover:border-brand-accent transition-colors duration-500">
+                            
+                            <!-- Small Floating Badges inside the avatar card -->
+                            <div class="absolute top-4 right-4 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs px-2.5 py-1 rounded-full flex items-center gap-1.5 font-semibold">
+                                <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span> Aktif Bekerja
+                            </div>
+
+                            <h3 class="font-outfit font-bold text-slate-100 text-lg group-hover:text-brand-accent transition-colors duration-300">Abdau Zidane Al-bantani</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-1">Mahasiswa Universitas Pamulang Serang</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Tentang Saya Section -->
+    <section id="tentang" class="py-20 bg-brand-dark border-y border-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Graphic Overlay Concept -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="bg-brand-cardDark rounded-3xl p-8 border border-slate-700 relative shadow-xl overflow-hidden">
+                        <div class="absolute -right-12 -top-12 w-40 h-40 bg-brand-accent/5 rounded-full"></div>
+                        
+                        <!-- Mini Blueprint Concept -->
+                        <div class="mb-6 flex items-center justify-between border-b border-slate-700 pb-4">
+                            <span class="text-xs font-mono text-brand-accent">K3 SAFETY RATING</span>
+                            <span class="text-xs font-mono text-emerald-400">EXCELLENT</span>
+                        </div>
+                        
+                        <!-- Core Pillars -->
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent flex-shrink-0">
+                                    <i class="fa-solid fa-list-check"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-200 text-sm sm:text-base">Sistem Manajemen Konstruksi</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Mengutamakan keselarasan dokumen perencanaan dengan realisasi fisik di lapangan.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-200 text-sm sm:text-base">Kepatuhan K3 yang Ketat</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Nol toleransi terhadap ketidakpatuhan prosedur keselamatan kerja.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">
+                                    <i class="fa-solid fa-drafting-compass"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-slate-200 text-sm sm:text-base">Pemodelan Desain Bangunan (DPIB)</h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Kemampuan membaca, menganalisis detail gambar teknik secara presisi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <div class="text-center lg:text-left">
+                        <span class="text-brand-accent font-mono font-semibold tracking-wider text-sm uppercase">PROFIL UTAMA</span>
+                        <h2 class="font-outfit font-bold text-3xl sm:text-4xl text-slate-100 mt-2">Tentang Saya</h2>
+                        <div class="w-20 h-1 bg-brand-accent mx-auto lg:mx-0 mt-3 rounded-full"></div>
+                    </div>
+
+                    <p class="text-slate-300 leading-relaxed text-sm sm:text-base md:text-lg">
+                        Saya Adalah seorang <strong class="text-brand-accent font-semibold">supervisor lapangan</strong> dan <strong class="text-brand-accent font-semibold">konsultan pengawas konstruksi</strong> dengan latar belakang pendidikan formal dari SMKN 2 Kota Serang. Dedikasi tinggi dalam memastikan setiap tahapan proyek konstruksi berjalan sesuai dengan spesifikasi teknis, standar mutu, dan garis waktu yang telah ditetapkan.
+                    </p>
+
+                    <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+                        Berfokus pada integrasi manajemen proyek teknis dengan penerapan keselamatan kerja (K3) yang ketat demi mengeliminasi risiko kecelakaan kerja, menjaga efisiensi anggaran, dan meningkatkan performa keandalan bangunan di lapangan.
+                    </p>
+
+                    <!-- Fun facts / Quick stats -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 text-center lg:text-left">
+                        <div class="p-4 bg-brand-cardDark/50 rounded-xl border border-slate-800">
+                            <span class="block text-2xl sm:text-3xl font-bold text-brand-accent font-outfit">100%</span>
+                            <span class="text-xs text-slate-400 uppercase tracking-wide">Kepatuhan K3</span>
+                        </div>
+                        <div class="p-4 bg-brand-cardDark/50 rounded-xl border border-slate-800">
+                            <span class="block text-2xl sm:text-3xl font-bold text-brand-accent font-outfit">4+</span>
+                            <span class="text-xs text-slate-400 uppercase tracking-wide">Proyek Utama</span>
+                        </div>
+                        <div class="p-4 bg-brand-cardDark/50 rounded-xl border border-slate-800 col-span-2 sm:col-span-1">
+                            <span class="block text-2xl sm:text-3xl font-bold text-brand-accent font-outfit">DPIB</span>
+                            <span class="text-xs text-slate-400 uppercase tracking-wide">Keahlian Gambar Teknik</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Riwayat Pendidikan Section -->
+    <section id="pendidikan" class="py-20 bg-brand-darker relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-mono font-semibold tracking-wider text-sm uppercase">RIWAYAT AKADEMIS</span>
+                <h2 class="font-outfit font-bold text-3xl sm:text-4xl text-slate-100 mt-2">Pendidikan</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-slate-800 ml-4 sm:ml-6 space-y-12 reveal">
+                
+                <!-- Education Item 1 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <!-- Timeline Node -->
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-darker border-4 border-brand-accent group-hover:bg-brand-accent transition-colors duration-300"></div>
+                    
+                    <div class="bg-brand-cardDark rounded-2xl p-6 sm:p-8 border border-slate-800 group-hover:border-slate-700 transition-colors duration-300 shadow-lg relative overflow-hidden">
+                        <div class="absolute right-4 top-4 text-brand-accent/10 text-5xl font-bold font-outfit">2018</div>
+                        <span class="inline-block px-3 py-1 bg-slate-800 text-brand-accent text-xs font-bold rounded-md mb-3">2013 - 2018</span>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100">MI Al-Ikhsan</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 font-medium mb-4">Sekolah Dasar (Madrasah Ibtidaiyah) • Kabupaten Serang, Banten</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Berlokasi di kawasan strategis perumahan Taman Ciruas Permai (TCP), Kabupaten Serang, Banten. Merupakan lembaga pendidikan dasar yang mengintegrasikan kurikulum nasional dengan pendidikan berbasis agama Islam. Selama menempuh pendidikan di sini, fokus utama tidak hanya pada pencapaian akademik umum, tetapi juga pada pembentukan karakter, akhlak mulia, dan pemahaman dasar keagamaan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education Item 2 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <!-- Timeline Node -->
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-darker border-4 border-brand-accent group-hover:bg-brand-accent transition-colors duration-300"></div>
+                    
+                    <div class="bg-brand-cardDark rounded-2xl p-6 sm:p-8 border border-slate-800 group-hover:border-slate-700 transition-colors duration-300 shadow-lg relative overflow-hidden">
+                        <div class="absolute right-4 top-4 text-brand-accent/10 text-5xl font-bold font-outfit">2021</div>
+                        <span class="inline-block px-3 py-1 bg-slate-800 text-brand-accent text-xs font-bold rounded-md mb-3">2018 - 2021</span>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100">SMP Islam Tirtayasa</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 font-medium mb-4">Sekolah Menengah Pertama • Kota Serang, Banten</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Terletak di kawasan strategis Pakupatan, Kota Serang, Banten, tepat berada di samping kampus Universitas Sultan Ageng Tirtayasa (Untirta). Berada di lingkungan akademis yang dinamis, sekolah ini memadukan kurikulum pendidikan nasional (Kemendikbud) dengan penguatan nilai-nilai religiusitas Islam untuk mencetak generasi yang cerdas secara intelektual dan berakhlak mulia.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education Item 3 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <!-- Timeline Node -->
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-darker border-4 border-emerald-500 group-hover:bg-emerald-500 transition-colors duration-300"></div>
+                    
+                    <div class="bg-brand-cardDark rounded-2xl p-6 sm:p-8 border border-slate-800 group-hover:border-slate-700 transition-colors duration-300 shadow-lg relative overflow-hidden">
+                        <div class="absolute right-4 top-4 text-emerald-500/10 text-5xl font-bold font-outfit">2024</div>
+                        <span class="inline-block px-3 py-1 bg-emerald-500/10 text-emerald-400 text-xs font-bold rounded-md mb-3">2021 - 2024</span>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100">SMKN 2 Kota Serang</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 font-medium mb-4">Sekolah Menengah Kejuruan • Desain Pemodelan dan Informasi Bangunan (DPIB)</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Mendalami bidang Desain Pemodelan dan Informasi Bangunan (DPIB). Fokus utama dari jurusan ini adalah penguasaan teknis dalam merancang, menggambar secara presisi, dan menghitung estimasi biaya konstruksi bangunan dengan standar industri terkini.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Riwayat Pekerjaan Section -->
+    <section id="pengalaman" class="py-20 bg-brand-dark border-t border-slate-800 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-mono font-semibold tracking-wider text-sm uppercase">KARIER profesional</span>
+                <h2 class="font-outfit font-bold text-3xl sm:text-4xl text-slate-100 mt-2">Pengalaman Kerja</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <!-- Experience Vertical Timeline -->
+            <div class="relative border-l-2 border-slate-800 ml-4 sm:ml-6 space-y-12 reveal">
+                
+                <!-- Work Experience 1 (Current) -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-darker border-4 border-brand-accent group-hover:bg-brand-accent transition-colors duration-300"></div>
+                    
+                    <div class="bg-brand-cardDark rounded-2xl p-6 sm:p-8 border-l-4 border-brand-accent border-y border-r border-slate-800 shadow-xl transition-all duration-300 hover:translate-x-1 relative">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-outfit font-bold text-xl text-slate-100">Pengawas Proyek / Konsultan Pengawas</h3>
+                                <p class="text-slate-400 text-sm font-semibold mt-0.5">PT Sinar Ampel <span class="text-slate-500">• Serang, Banten</span></p>
+                            </div>
+                            <span class="inline-flex self-start sm:self-auto px-3 py-1 bg-brand-accent/10 text-brand-accent text-xs font-bold rounded-md">
+                                April 2025 - Sekarang
+                            </span>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Memegang tanggung jawab penuh dalam mengawal, memeriksa, dan memastikan berbagai proyek infrastruktur pemerintah maupun swasta berjalan sesuai dengan spesifikasi teknis, standar kualitas, dan garis waktu (timeline) yang telah ditentukan. Peran ini menuntut keahlian analitis yang kuat, kemampuan membaca detail gambar kerja, serta ketegasan dalam pengambilan keputusan di lapangan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Work Experience 2 -->
+                <div class="relative pl-8 sm:pl-10 group">
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-darker border-4 border-slate-600 group-hover:bg-slate-500 transition-colors duration-300"></div>
+                    
+                    <div class="bg-brand-cardDark rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-lg transition-all duration-300 hover:translate-x-1 relative">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="font-outfit font-bold text-xl text-slate-100">Administrasi Pengawasan Proyek</h3>
+                                <p class="text-slate-400 text-sm font-semibold mt-0.5">PT Cakra Konstruksi <span class="text-slate-500">• Talaga Bestari, Tangerang</span></p>
+                            </div>
+                            <span class="inline-flex self-start sm:self-auto px-3 py-1 bg-slate-800 text-slate-400 text-xs font-bold rounded-md">
+                                Agustus 2024 - Januari 2025
+                            </span>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
+                            Bertanggung jawab untuk menjembatani koordinasi teknis lapangan dengan manajemen kantor pusat. Peran ini menuntut keseimbangan antara pemahaman teknis konstruksi (menyelaraskan dengan latar belakang desain pembangunan saya) dan ketelitian manajemen dokumen untuk memastikan proyek berjalan sesuai jadwal, anggaran, dan standar kualitas.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian Utama Section -->
+    <section id="keahlian" class="py-20 bg-brand-darker relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-mono font-semibold tracking-wider text-sm uppercase">CORE COMPETENCY</span>
+                <h2 class="font-outfit font-bold text-3xl sm:text-4xl text-slate-100 mt-2">Keahlian Utama</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                
+                <!-- Skill Card 1: Communication -->
+                <div class="bg-brand-cardDark p-8 rounded-3xl border border-slate-800 shadow-xl group hover:border-brand-accent/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-6">
+                            <i class="fa-solid fa-comments text-2xl"></i>
+                        </div>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100 mb-3 group-hover:text-brand-accent transition-colors">Komunikasi</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Memiliki kemampuan komunikasi multilevel yang kuat, mampu menjembatani koordinasi antara pemilik proyek, manajemen, dan pekerja lapangan guna memastikan proyek infrastruktur berjalan sesuai target mutu, waktu, dan biaya.
+                        </p>
+                    </div>
+                    <!-- Indicator -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-300 mb-1">
+                            <span>EFEKTIVITAS KOORDINASI</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-accent h-full w-[95%] rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2: Teamwork -->
+                <div class="bg-brand-cardDark p-8 rounded-3xl border border-slate-800 shadow-xl group hover:border-brand-accent/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-6">
+                            <i class="fa-solid fa-users-gear text-2xl"></i>
+                        </div>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100 mb-3 group-hover:text-brand-accent transition-colors">Kerjasama Tim</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Pengawas Proyek dengan latar belakang Desain Pembangunan yang selalu mengutamakan kerja sama tim di lapangan. Terbiasa berkolaborasi dengan baik bersama kontraktor, mandor, tim surveyor, hingga pemilik proyek demi kelancaran bersama. Fokus saya bukan cuma mengawasi, tapi menjadi mitra kerja yang solutif.
+                        </p>
+                    </div>
+                    <!-- Indicator -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-300 mb-1">
+                            <span>SINERGI KOLABORASI</span>
+                            <span>98%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-accent h-full w-[98%] rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3: Problem Solving -->
+                <div class="bg-brand-cardDark p-8 rounded-3xl border border-slate-800 shadow-xl group hover:border-brand-accent/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent mb-6">
+                            <i class="fa-solid fa-lightbulb text-2xl"></i>
+                        </div>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100 mb-3 group-hover:text-brand-accent transition-colors">Problem Solving</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Pengawas proyek yang solutif dan cekatan dalam menghadapi dinamika lapangan. Berbekal latar belakang Desain Pembangunan, terbiasa menganalisis kendala teknis secara cepat—seperti perubahan kondisi tanah atau deviasi jadwal—lalu merumuskan solusi praktis tanpa mengorbankan mutu.
+                        </p>
+                    </div>
+                    <!-- Indicator -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-300 mb-1">
+                            <span>ANALISIS KENDALA TEKNIS</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brand-accent h-full w-[92%] rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyek Section -->
+    <section id="proyek" class="py-20 bg-brand-dark border-t border-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-mono font-semibold tracking-wider text-sm uppercase">DOKUMENTASI LAPANGAN</span>
+                <h2 class="font-outfit font-bold text-3xl sm:text-4xl text-slate-100 mt-2">Proyek Pengawasan</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mt-3 rounded-full"></div>
+                <p class="text-slate-400 max-w-lg mx-auto text-xs sm:text-sm mt-4">
+                    Galeri proyek infrastruktur yang telah berhasil diawasi, diperbaiki, dan diselesaikan sesuai target teknis di lapangan.
+                </p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                
+                <!-- Project 1 -->
+                <div class="bg-brand-cardDark rounded-3xl overflow-hidden border border-slate-800 shadow-xl group hover:border-brand-accent/40 transition-all duration-300">
+                    <div class="relative h-56 sm:h-64 overflow-hidden">
+                        <img src="drainase 1.png" 
+                             onerror="this.src='https://placehold.co/800x500/1e293b/f59e0b?text=Drainase+Gunung+Kaler'"
+                             alt="Proyek Drainase Gunung Kaler" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-cardDark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-amber-500 text-brand-darker text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                            DRAINASE
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
+                            <span>PT. CAKRA KONTRUKSI</span>
+                            <span class="text-brand-accent">NOVEMBER 2024</span>
+                        </div>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100 mb-3 group-hover:text-brand-accent transition-colors">Drainase Gunung Kaler, Balaraja</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Mengawasi proyek drainase di Gunung Kaler, Balaraja. Saluran air warga tersumbat dan menyebabkan banjir di titik tersebut, sehingga perlu perbaikan menyeluruh agar aliran air kembali lancar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-brand-cardDark rounded-3xl overflow-hidden border border-slate-800 shadow-xl group hover:border-brand-accent/40 transition-all duration-300">
+                    <div class="relative h-56 sm:h-64 overflow-hidden">
+                        <img src="drainase 2.png" 
+                             onerror="this.src='https://placehold.co/800x500/1e293b/f59e0b?text=Drainase+Cisoka'"
+                             alt="Proyek Drainase Cisoka" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-cardDark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-amber-500 text-brand-darker text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                            DRAINASE
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
+                            <span>PT. CAKRA KONTRUKSI</span>
+                            <span class="text-brand-accent">OKTOBER 2024</span>
+                        </div>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100 mb-3 group-hover:text-brand-accent transition-colors">Drainase Cisoka, Balaraja</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Mengawasi proyek drainase di Cisoka, Balaraja. Kondisi saluran air warga yang terhambat menyebabkan banjir, sehingga dilakukan perbaikan untuk mengembalikan fungsi drainase dengan baik.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-brand-cardDark rounded-3xl overflow-hidden border border-slate-800 shadow-xl group hover:border-brand-accent/40 transition-all duration-300">
+                    <div class="relative h-56 sm:h-64 overflow-hidden">
+                        <img src="jalan zidan.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/1e293b/f59e0b?text=Rekonstruksi+Jalan+Mancak'"
+                             alt="Proyek Jalan Mancak" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-cardDark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-emerald-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                            REKONSTRUKSI JALAN
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
+                            <span>PT. SINAR AMPEL</span>
+                            <span class="text-brand-accent">APRIL 2025</span>
+                        </div>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100 mb-3 group-hover:text-brand-accent transition-colors">Rekonstruksi Jalan Mancak, Cilegon</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Mengawasi proyek rekonstruksi jalan di Mancak, Cilegon. Kondisi jalan sudah rusak cukup parah sehingga perlu penanganan segera demi keselamatan dan kenyamanan pengguna jalan raya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-brand-cardDark rounded-3xl overflow-hidden border border-slate-800 shadow-xl group hover:border-brand-accent/40 transition-all duration-300">
+                    <div class="relative h-56 sm:h-64 overflow-hidden">
+                        <img src="jalan 2.png" 
+                             onerror="this.src='https://placehold.co/800x500/1e293b/f59e0b?text=Kekuatan+Jalan+Karawaci'"
+                             alt="Proyek Analisis Karawaci" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-cardDark via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-blue-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                            ANALISIS STRUKTUR JALAN
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
+                            <span>PT. SINAR AMPEL</span>
+                            <span class="text-brand-accent">2025 (AKTIF)</span>
+                        </div>
+                        <h3 class="font-outfit font-bold text-xl text-slate-100 mb-3 group-hover:text-brand-accent transition-colors">Perhitungan Volume Kekuatan Jalan Karawaci</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Mengawasi proyek konstruksi jalan di Karawaci, Tangerang. Jalan di titik tersebut sudah mengalami kerusakan struktural dan banyak keluhan dari warga sekitar, sehingga dilakukan perbaikan secara komprehensif.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Tool: DPIB Konstruksi Estimator (Interactive Widget) -->
+    <section id="estimator" class="py-20 bg-brand-darker relative border-t border-b border-slate-850">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-mono font-semibold tracking-wider text-sm uppercase">INTERACTIVE PORTFOLIO APP</span>
+                <h2 class="font-outfit font-bold text-3xl sm:text-4xl text-slate-100 mt-2">DPIB Estimator Biaya Proyek</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mt-3 rounded-full"></div>
+                <p class="text-slate-400 max-w-lg mx-auto text-xs sm:text-sm mt-4">
+                    Gunakan kalkulator simulasi ini untuk memproyeksikan estimasi kebutuhan pengerjaan dasar dinding batu bata dan beton sesuai standar volume DPIB.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch reveal">
+                
+                <!-- Calculator Settings Form -->
+                <div class="lg:col-span-5 bg-brand-cardDark p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fa-solid fa-calculator text-brand-accent text-xl"></i>
+                            <h3 class="font-outfit font-bold text-slate-100 text-lg">Input Desain Pembangunan</h3>
+                        </div>
+
+                        <div class="space-y-5">
+                            <!-- Type selection -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Jenis Pekerjaan Konstruksi</label>
+                                <select id="job-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-brand-accent font-medium text-sm">
+                                    <option value="bata">Pemasangan Dinding Bata Merah (per m²)</option>
+                                    <option value="beton">Beton Struktur / Kolom (per m³)</option>
+                                    <option value="plesteran">Plesteran Dinding + Sian (per m²)</option>
+                                </select>
+                            </div>
+
+                            <!-- Input dimensions -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Volume/Luas</label>
+                                    <div class="relative">
+                                        <input type="number" id="input-volume" value="100" min="1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-brand-accent text-sm font-semibold">
+                                        <span id="volume-unit" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">m²</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tarif Upah Kerja Harian</label>
+                                    <div class="relative">
+                                        <input type="number" id="input-wage" value="150000" step="10000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-brand-accent text-sm font-semibold">
+                                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 text-xs font-bold">Rp</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Risk/Safety Multiplier slider -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Kompleksitas Lapangan & K3</label>
+                                    <span id="risk-val" class="text-xs font-bold text-brand-accent">Normal (1.0x)</span>
+                                </div>
+                                <input type="range" id="input-risk" min="1.0" max="1.5" step="0.1" value="1.0" class="w-full accent-brand-accent h-2 bg-slate-900 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                                    <span>Standar</span>
+                                    <span>Menantang</span>
+                                    <span>Risiko Sangat Tinggi (K3 Ketat)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="calc-trigger" class="w-full mt-8 py-3.5 bg-brand-accent hover:bg-brand-accentHover text-brand-darker font-bold rounded-xl transition-all duration-300 shadow-md">
+                        Hitung Rencana Estimasi Proyek
+                    </button>
+                </div>
+
+                <!-- Live Report Layout -->
+                <div class="lg:col-span-7 bg-brand-cardDark rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
+                                <span class="text-xs font-mono text-slate-400 uppercase tracking-widest">Draf Analisis Teknis</span>
+                            </div>
+                            <span class="text-xs font-mono text-brand-accent font-semibold">STANDAR ANALISA BIAYA DPIB</span>
+                        </div>
+
+                        <!-- Results display block -->
+                        <div class="space-y-6">
+                            
+                            <!-- Large Cost Metric -->
+                            <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800">
+                                <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block mb-1">Perkiraan Rencana Anggaran Biaya (RAB)</span>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl sm:text-3xl font-extrabold text-brand-accent font-outfit" id="res-total">Rp 15,000,000</span>
+                                    <span class="text-xs text-slate-500 font-semibold">(Est. Komparatif)</span>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Raw Breakdown Table -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800">
+                                    <span class="text-xs text-slate-500 font-bold block mb-1 uppercase">Bahan/Material Utama</span>
+                                    <span class="text-sm font-semibold text-slate-200" id="res-material">Bata Merah & Semen Acuan</span>
+                                    <span class="block text-xs font-mono text-brand-accent mt-1" id="res-material-cost">Rp 9,000,000</span>
+                                </div>
+                                <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800">
+                                    <span class="text-xs text-slate-500 font-bold block mb-1 uppercase">Tenaga Kerja & Tukang</span>
+                                    <span class="text-sm font-semibold text-slate-200" id="res-labor">Pekerja Lapangan, Mandor, Tukang</span>
+                                    <span class="block text-xs font-mono text-brand-accent mt-1" id="res-labor-cost">Rp 6,000,000</span>
+                                </div>
+                            </div>
+
+                            <!-- Material list simulation -->
+                            <div class="p-4 bg-amber-500/5 rounded-2xl border border-brand-accent/20">
+                                <h4 class="text-xs font-bold text-brand-accent uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hard-hat text-xs"></i> Catatan Supervisor (Abdau Zidane):
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed" id="res-supervisor-note">
+                                    Pekerjaan dinding bata merah membutuhkan koordinasi presisi tebal spesi adukan 1.5 cm. Selalu awasi campuran takaran semen agar tidak rapuh dan mengutamakan penggunaan helm kerja berstandar SNI selama proses pemasangan dinding.
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Footer detail inside widget -->
+                    <div class="text-right text-[10px] text-slate-500 font-mono mt-6">
+                        *Estimasi ini bersifat simulasi berdasar SNI analisa harga satuan konstruksi.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Saya Section -->
+    <section id="kontak" class="py-20 bg-brand-dark relative overflow-hidden">
+        <!-- Floating decorative lines background -->
+        <div class="absolute -left-16 bottom-0 w-64 h-64 border border-slate-800 rounded-full scale-150 pointer-events-none opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-mono font-semibold tracking-wider text-sm uppercase">LET'S COLLABORATE</span>
+                <h2 class="font-outfit font-bold text-3xl sm:text-4xl text-slate-100 mt-2">Hubungi Saya</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+                
+                <!-- Contact info cards -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h3 class="font-outfit font-bold text-2xl text-slate-200 mb-4">Mari Bangun Proyek Anda Sesuai Standar Mutu Terbaik</h3>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+                        Apakah Anda membutuhkan Supervisor Lapangan profesional, Konsultan Pengawas, atau perancangan draf teknis DPIB? Silakan hubungi saya untuk kolaborasi kerja sama jangka pendek maupun jangka panjang.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Location Card (Maps Link) -->
+                        <a href="https://maps.google.com/?q=Taman+Ciruas+Permai+Serang+Banten" target="_blank" class="flex items-center gap-4 p-4 bg-brand-cardDark/50 rounded-2xl border border-slate-800 hover:border-brand-accent hover:bg-brand-cardDark transition-all duration-300 group block">
+                            <div class="w-12 h-12 rounded-xl bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-brand-accent group-hover:bg-brand-accent group-hover:text-brand-darker transition-all">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold uppercase text-slate-500">Lokasi Domisili</span>
+                                <span class="text-sm font-semibold text-slate-200 group-hover:text-brand-accent transition-colors">Taman Ciruas Permai, Serang, Banten</span>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp Contact Card -->
+                        <a href="https://wa.me/6283870181323?text=Halo%20Abdau%20Zidane%20Al-bantani,%20saya%20tertarik%20bekerja%20sama%20terkait%20pengawasan%20proyek%20konstruksi." target="_blank" class="flex items-center gap-4 p-4 bg-brand-cardDark/50 rounded-2xl border border-slate-800 hover:border-brand-accent hover:bg-brand-cardDark transition-all duration-300 group block">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-brand-darker transition-all">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold uppercase text-slate-500">No. Telepon / WhatsApp</span>
+                                <span class="text-sm font-semibold text-slate-200 group-hover:text-emerald-400 transition-colors">083870181323</span>
+                            </div>
+                        </a>
+
+                        <!-- Professional Email (Gmail direct link) -->
+                        <a href="mailto:abdauzidanalbantanii@gmail.com?subject=Tawaran%20Kerjasama%20Pengawasan%20Proyek" class="flex items-center gap-4 p-4 bg-brand-cardDark/50 rounded-2xl border border-slate-800 hover:border-brand-accent hover:bg-brand-cardDark transition-all duration-300 group block">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-brand-darker transition-all">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <span class="block text-xs font-bold uppercase text-slate-500">Email Utama</span>
+                                <span class="text-sm font-semibold text-slate-200 group-hover:text-blue-400 transition-colors text-wrap break-all">abdauzidanalbantanii@gmail.com</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Contact Form Area & Legendary Warning Card -->
+                <div class="lg:col-span-7 space-y-8">
+                    
+                    <!-- Safety Alert (K3 Banner) containing Zidane's Legendary Humorous Quote -->
+                    <div class="bg-amber-500/10 border-2 border-dashed border-brand-accent rounded-3xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-24 h-24 bg-brand-accent/10 rounded-full flex items-center justify-center rotate-12">
+                            <i class="fa-solid fa-triangle-exclamation text-brand-accent text-5xl"></i>
+                        </div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-helmet-safety text-brand-accent text-xl animate-bounce"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">HIMBAUAN K3 KONSULTAN</span>
+                        </div>
+                        <blockquote class="text-slate-200 text-sm md:text-base italic leading-relaxed mb-4">
+                            "Jika Kalian Membutuhkan Saya Sebagai Pengawasan Proyek Jalan , Jembatan Bahkan Rumah Anda , Bisa Kita Obrolkan Soal Harga Bisa Di Nego - Nego Asal Tidak Berlebihan. Kalo Nego Berlebihan Jangan Salahkan Saya Kalo Bangunan nya Roboh."
+                        </blockquote>
+                        <div class="text-xs font-bold text-slate-400 text-right font-mono">
+                            — Abdau Zidane Al-Bantani
+                        </div>
+                    </div>
+
+                    <!-- Custom Interactive Contact Form -->
+                    <div class="bg-brand-cardDark p-6 sm:p-8 rounded-3xl border border-slate-800 shadow-xl relative">
+                        <h4 class="font-outfit font-bold text-lg text-slate-200 mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane text-brand-accent text-sm"></i> Kirim Pesan Secara Langsung
+                        </h4>
+                        
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Nama Lengkap Anda</label>
+                                    <input type="text" id="contact-name" placeholder="Masukan Nama Lengkap" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3.5 text-slate-200 focus:outline-none focus:border-brand-accent text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Alamat Email / Kontak</label>
+                                    <input type="email" id="contact-email" placeholder="contoh@perusahaan.com" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3.5 text-slate-200 focus:outline-none focus:border-brand-accent text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Keperluan Konstruksi</label>
+                                <input type="text" id="contact-subject" placeholder="Contoh: Pengawasan Jalan / Konstruksi Rumah" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3.5 text-slate-200 focus:outline-none focus:border-brand-accent text-sm">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Detail Rencana Proyek / Pesan</label>
+                                <textarea id="contact-message" rows="4" placeholder="Tuliskan deskripsi pekerjaan, rencana lokasi proyek, dan penawaran Anda..." required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3.5 text-slate-200 focus:outline-none focus:border-brand-accent text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-brand-accent hover:bg-brand-accentHover text-brand-darker font-extrabold rounded-xl transition-all duration-300 shadow-lg shadow-brand-accent/20 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Pesan Kerja Sama
+                            </button>
+                        </form>
+
+                        <!-- Beautiful Custom Response Banner (Saves from using alerts!) -->
+                        <div id="contact-feedback" class="hidden absolute inset-0 bg-brand-cardDark/95 backdrop-blur-sm rounded-3xl flex flex-col items-center justify-center text-center p-8 z-20">
+                            <div class="w-20 h-20 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-6 text-3xl">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <h4 class="font-outfit font-bold text-2xl text-slate-100 mb-2">Pesan Berhasil Terkirim!</h4>
+                            <p class="text-slate-400 text-sm max-w-sm mb-6">
+                                Terima kasih atas tawarannya. Saya, Abdau Zidane Al-bantani, akan segera merespon pesan Anda melalui nomor WhatsApp / Email yang Anda lampirkan.
+                            </p>
+                            <button id="feedback-close-btn" class="px-6 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-colors border border-slate-700">
+                                Kirim Pesan Lain
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-brand-darker border-t border-slate-850 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Brand and License Info -->
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-accent flex items-center justify-center text-brand-darker font-outfit font-bold text-lg">
+                        AZ
+                    </div>
+                    <div>
+                        <span class="block font-outfit font-bold text-slate-200 text-sm tracking-wide">Abdau Zidane Al-bantani</span>
+                        <span class="text-xs text-slate-500">© 2026. Hak Cipta Dilindungi Undang-Undang.</span>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold text-slate-400">
+                    <a href="#tentang" class="hover:text-brand-accent transition-colors">Tentang</a>
+                    <a href="#pendidikan" class="hover:text-brand-accent transition-colors">Pendidikan</a>
+                    <a href="#pengalaman" class="hover:text-brand-accent transition-colors">Pengalaman</a>
+                    <a href="#keahlian" class="hover:text-brand-accent transition-colors">Keahlian</a>
+                    <a href="#proyek" class="hover:text-brand-accent transition-colors">Proyek</a>
+                    <a href="#estimator" class="hover:text-brand-accent transition-colors">DPIB Estimator</a>
+                </div>
+
+                <!-- Social badging -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6283870181323" target="_blank" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 flex items-center justify-center transition-colors border border-slate-700" title="WhatsApp Professional">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:abdauzidanalbantanii@gmail.com" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-blue-400 flex items-center justify-center transition-colors border border-slate-700" title="Email Professional">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Complete Interactive JavaScript -->
+    <script>
+        // --- MOBILE DRAWER TOGGLE ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile drawer when clicking links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- TYPEWRITER TEXT ANIMATION ---
+        const words = [
+            "Supervisor Lapangan", 
+            "Konsultan Pengawas", 
+            "Estimator DPIB (RAB)", 
+            "Spesialis K3 Konstruksi",
+            "Mitra Konstruksi Solutif"
+        ];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const erasingSpeed = 60;
+        const delayBetweenWords = 1500;
+        const typingSpan = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                // Delete character
+                typingSpan.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                // Add character
+                typingSpan.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let currentSpeed = isDeleting ? erasingSpeed : typingSpeed;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                // Wait at full word
+                currentSpeed = delayBetweenWords;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                currentSpeed = 300; // Pause before typing next word
+            }
+
+            setTimeout(typeEffect, currentSpeed);
+        }
+
+        // Initialize typewriter on load
+        window.addEventListener('load', () => {
+            setTimeout(typeEffect, 500);
+        });
+
+        // --- SCROLL REVEAL ANIMATIONS (Intersection Observer) ---
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Reveal only once
+                }
+            });
+        }, {
+            threshold: 0.15, // Reveal when 15% visible
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        reveals.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // --- DPIB CONSTRUCTIONS ESTIMATOR LOGIC ---
+        const jobTypeSelect = document.getElementById('job-type');
+        const inputVolume = document.getElementById('input-volume');
+        const inputWage = document.getElementById('input-wage');
+        const inputRisk = document.getElementById('input-risk');
+        const riskValDisplay = document.getElementById('risk-val');
+        const calcTrigger = document.getElementById('calc-trigger');
+
+        const volumeUnitDisplay = document.getElementById('volume-unit');
+        const resTotal = document.getElementById('res-total');
+        const resMaterial = document.getElementById('res-material');
+        const resMaterialCost = document.getElementById('res-material-cost');
+        const resLabor = document.getElementById('res-labor');
+        const resLaborCost = document.getElementById('res-labor-cost');
+        const resSupervisorNote = document.getElementById('res-supervisor-note');
+
+        // Dynamic unit change depending on select type
+        jobTypeSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'beton') {
+                volumeUnitDisplay.textContent = 'm³';
+                inputVolume.value = 25; // standard cubic default
+            } else {
+                volumeUnitDisplay.textContent = 'm²';
+                inputVolume.value = 100; // standard area default
+            }
+        });
+
+        // Risk multiplier update
+        inputRisk.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            if (val === 1.0) {
+                riskValDisplay.textContent = 'Standar (1.0x)';
+            } else if (val <= 1.2) {
+                riskValDisplay.textContent = `Menantang (${val}x)`;
+            } else {
+                riskValDisplay.textContent = `Risiko Tinggi - K3 Ekstra (${val}x)`;
+            }
+        });
+
+        // Calculate functionality
+        function runEstimatorCalculations() {
+            const jobType = jobTypeSelect.value;
+            const volume = parseFloat(inputVolume.value) || 0;
+            const wage = parseFloat(inputWage.value) || 0;
+            const riskMultiplier = parseFloat(inputRisk.value) || 1.0;
+
+            let materialCostMultiplier = 0;
+            let laborCostMultiplier = 0;
+            let materialDesc = '';
+            let laborDesc = '';
+            let supervisorNote = '';
+
+            if (jobType === 'bata') {
+                // Standard Batu Bata Merah parameters
+                materialCostMultiplier = 95000; // Material cost per m2 (bata, semen, pasir)
+                laborCostMultiplier = 0.35 * wage; // Standard time-effort labor coefficients
+                materialDesc = '70 pcs Bata Merah, 11.5 kg Semen Portland, Pasir Pasang';
+                laborDesc = 'Tukang Batu & Pekerja Pembantu Lapangan (HOK)';
+                supervisorNote = 'Pekerjaan dinding bata merah membutuhkan koordinasi presisi tebal spesi adukan 1.5 cm. Selalu awasi campuran takaran semen agar tidak rapuh dan mengutamakan penggunaan helm kerja berstandar SNI selama proses pemasangan.';
+            } else if (jobType === 'beton') {
+                // Structural Concrete Columns/Beams
+                materialCostMultiplier = 1100000; // Per m3 (Ready-mix, besi behel, tripleks bekisting)
+                laborCostMultiplier = 2.8 * wage; // Heavy structures require more labor days
+                materialDesc = 'Beton K-250, Baja Tulangan Sirkuler, Bekisting Tripleks Kayu';
+                laborDesc = 'Tukang Besi, Tukang Kayu Pembekisting, Mandor Sipil';
+                supervisorNote = 'Penting untuk memastikan hasil uji slump beton sesuai spesifikasi sebelum penuangan. Kerapihan bekisting harus diawasi ketat oleh pengawas untuk menghindari lendutan struktur saat mengeras.';
+            } else {
+                // Plastering + Sian
+                materialCostMultiplier = 35000; // Per m2
+                laborCostMultiplier = 0.25 * wage;
+                materialDesc = 'Semen Gresik/Padang, Pasir Ayak Halus';
+                laborDesc = 'Tukang Plaster Mahir & Pembantu Pembawa Adukan';
+                supervisorNote = 'Siram permukaan bata hingga jenuh sebelum plesteran dimulai agar adukan tidak pecah rambut akibat dehidrasi air semen. Pastikan pengerjaan acian lurus vertikal dengan bantuan lot logam.';
+            }
+
+            // Calculations
+            const baseMaterialTotal = materialCostMultiplier * volume;
+            const baseLaborTotal = laborCostMultiplier * volume;
+            const subtotal = baseMaterialTotal + baseLaborTotal;
+            const totalEst = subtotal * riskMultiplier;
+
+            // Render updates smoothly
+            resTotal.textContent = `Rp ${Math.round(totalEst).toLocaleString('id-ID')}`;
+            resMaterial.textContent = materialDesc;
+            resMaterialCost.textContent = `Est. Bahan: Rp ${Math.round(baseMaterialTotal * riskMultiplier).toLocaleString('id-ID')}`;
+            resLabor.textContent = laborDesc;
+            resLaborCost.textContent = `Est. Upah Kerja: Rp ${Math.round(baseLaborTotal * riskMultiplier).toLocaleString('id-ID')}`;
+            resSupervisorNote.innerHTML = `<i class="fa-solid fa-hard-hat text-xs"></i> <strong>Rekomendasi Abdau Zidane:</strong> ${supervisorNote}`;
+        }
+
+        // Trigger on click
+        calcTrigger.addEventListener('click', runEstimatorCalculations);
+        // Initial run
+        runEstimatorCalculations();
+
+
+        // --- CONTACT FORM SUBMISSION WITH BANNER FEEDBACK ---
+        const contactForm = document.getElementById('contact-form');
+        const contactFeedback = document.getElementById('contact-feedback');
+        const feedbackCloseBtn = document.getElementById('feedback-close-btn');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Stop page refresh
+            
+            // Collect info safely
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+
+            // Show beautiful feedback overlay
+            contactFeedback.classList.remove('hidden');
+            contactFeedback.classList.add('flex');
+        });
+
+        feedbackCloseBtn.addEventListener('click', () => {
+            // Reset form
+            contactForm.reset();
+            // Hide feedback
+            contactFeedback.classList.add('hidden');
+            contactFeedback.classList.remove('flex');
+        });
+    </script>
+</body>
+</html>
